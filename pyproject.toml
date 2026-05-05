@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inferlane"
+version = "0.1.0"
+description = "Model inference optimization and benchmarking toolkit."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "InferLane" }]
+dependencies = []
+
+[project.optional-dependencies]
+torch = [
+  "numpy>=1.23",
+  "torch>=2.1",
+  "torchvision>=0.16",
+  "onnx>=1.14",
+  "onnxruntime>=1.16",
+]
+config = ["pyyaml>=6.0"]
+dashboard = []
+dev = [
+  "pytest>=7.4",
+]
+
+[project.scripts]
+inferlane = "inferlane.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
